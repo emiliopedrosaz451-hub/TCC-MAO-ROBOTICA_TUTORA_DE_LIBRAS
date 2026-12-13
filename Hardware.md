@@ -1,0 +1,34 @@
+# Pinagem e Ligações Elétricas — Arduino Mega
+
+Este documento detalha o mapeamento de entradas e saídas utilizadas no firmware do protótipo de mão robótica tutora de Libras no **Arduino Mega**.
+
+## 1. Sensores da Luva (Potenciômetros)
+
+Os cinco potenciômetros acoplados à luva são lidos como entradas analógicas , correspondendo aos dedos na seguinte ordem:
+
+| Dedo | Índice no Código | Pino Analógico (Arduino Mega) | Limite Aberto (ADC) | Limite Fechado (ADC) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Polegar** | `0` | `A0` | `818` | `564` |
+| **Indicador** | `1` | `A1` | `1022` | `636` |
+| **Médio** | `2` | `A2` | `923` | `652` |
+| **Anelar** | `3` | `A3` | `964` | `594` |
+| **Mínimo** | `4` | `A5` | `1022` | `635` |
+
+
+## 2. Atuadores da Mão Robótica (Servomotores)
+
+Os cinco servomotores são controlados via biblioteca `Servo.h` com deslocamento gradual  e faixas angulares configuradas no código:
+
+| Dedo | Índice no Código | Pino PWM (Arduino Mega) | Ângulo Aberto | Ângulo Fechado |
+| :--- | :---: | :---: | :---: | :---: |
+| **Polegar** | `0` | Pino `3` | `15°` | `110°` |
+| **Indicador** | `1` | Pino `5` | `25°` | `120°` |
+| **Médio** | `2` | Pino `6` | `50°` | `160°` |
+| **Anelar** | `3` | Pino `9` | `0°` | `140°` |
+| **Mínimo** | `4` | Pino `10` | `15°` | `120°` |
+
+## 3. Botão de Controle e Comunicação Serial
+
+* **Botão de Gravação (`PINO_BOTAO`):** conectado ao **Pino `2`** , responsável por iniciar a captura de `3,0 s` .
+* **Interface Serial:** comunicação via USB a para envio de comandos, nomes de letras ou identificação dos movimentos gravados.
+* **Alimentação:** mantenha o **GND** comum entre o Arduino Mega, os potenciômetros e a fonte externa dos servomotores (evitando alimentar vários servos diretamente pelo regulador da placa).

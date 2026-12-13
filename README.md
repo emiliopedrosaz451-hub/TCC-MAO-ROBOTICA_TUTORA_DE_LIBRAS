@@ -59,3 +59,28 @@ Os cinco servomotores são controlados via biblioteca `Servo.h` com deslocamento
 * **Interface Serial:** comunicação via USB a para envio de comandos, nomes de letras ou identificação dos movimentos gravados.
 
 * **Alimentação:** mantenha o **GND** comum entre o Arduino Mega, os potenciômetros e a fonte externa dos servomotores (evitando alimentar vários servos diretamente pelo regulador da placa).
+* ---
+
+## Lógica de Funcionamento
+
+---
+
+O sistema opera controlado por **Arduino Mega** via botão e Monitor Serial, alternando entre `MODO_ESPERA` e `MODO_AGUARDANDO_NOME`.
+
+* **Execução por letra (`LetraDefinitiva` / `PassoLetra`):** ao receber o nome de uma letra calibrada via Serial, executa os passos em ordem com movimentação suave e pausas entre etapas para evitar encavalo mecânico.
+
+* **Gravação e reprodução temporal:** ao pressionar o botão no pino `2`, captura os valores dos cinco potenciômetros da luva por `3,0 s` (`50` quadros a cada `60 ms`), salva o movimento na RAM após informar o nome via Serial e permite reproduzi-lo depois.
+
+* **Comandos rápidos:** `LISTAR` exibe os sinais e letras disponíveis, `ABRIR` retorna a mão para a posição aberta e `LIMPAR` apaga os movimentos gravados na RAM.
+
+---
+
+## Instruções de Uso
+
+---
+
+* Abra o código na **Arduino IDE**, selecione a placa **Arduino Mega or Mega 2560** e faça o upload.
+
+* Abra o **Monitor Serial** a **9600 baud** e envie o nome de uma letra cadastrada para testar a execução sequencial.
+
+* Para gravar um gesto, pressione o botão no pino `2`, realize o movimento durante os `3,0 s` e digite o nome do sinal quando solicitado no Monitor Serial.
